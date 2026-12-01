@@ -16,8 +16,9 @@
     font-style: normal;
   }
 
+  /* Força orientação paisagem (A4 landscape = 297mm x 210mm) */
   @page {
-    size: A4 portrait;
+    size: A4 landscape;
     margin: 0;
   }
 
@@ -41,17 +42,18 @@
     min-height: 100vh;
     background-color: #ffffff;
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
     gap: 24px;
     padding: 24px;
-    flex-wrap: wrap;
   }
 
   /* Coluna esquerda: referência visual da Gyst */
   .coluna-referencia {
-    width: 440px;
-    max-width: 100%;
+    flex: 0 0 42%;
+    max-width: 440px;
     background-color: #f2f1ea;
     border: 1px solid #e2e0d5;
     padding: 24px;
@@ -93,8 +95,8 @@
 
   /* Coluna direita: os dois cartões calibrados para máxima semelhança visual */
   .coluna-cartoes {
-    width: 520px;
-    max-width: 100%;
+    flex: 1 1 52%;
+    max-width: 540px;
     background-color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -134,15 +136,36 @@
     color: #111111;
   }
 
+  /* Mantém o layout horizontal na impressão / PDF */
   @media print {
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
     html, body {
+      width: 297mm;
+      height: 210mm;
       background: #ffffff !important;
     }
     .layout-comparativo {
-      padding: 10mm;
+      width: 297mm;
+      min-height: 210mm;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      padding: 12mm;
+      gap: 12mm;
+    }
+    .coluna-referencia {
+      flex: 0 0 115mm;
+      min-height: 180mm;
+      box-shadow: none;
+    }
+    .coluna-cartoes {
+      flex: 1 1 auto;
       gap: 10mm;
     }
-    .coluna-referencia, .cartao {
+    .cartao {
+      min-height: 85mm;
       box-shadow: none;
     }
   }
